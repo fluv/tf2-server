@@ -6,7 +6,9 @@ metadata:
   namespace: tf2
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-production
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    traefik.ingress.kubernetes.io/router.entrypoints: >-
+      web,
+      websecure
     traefik.ingress.kubernetes.io/router.middlewares: tf2-redirect-https@kubernetescrd
 spec:
   ingressClassName: traefik
