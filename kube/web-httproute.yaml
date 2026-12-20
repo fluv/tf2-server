@@ -4,7 +4,8 @@ metadata:
   name: tf2-web
   namespace: tf2
 spec:
-  # Deploy fluv/kube's shared public Gateway before switching the TF2 route.
+  # Deploy fluv/kube's public Gateway first. Its cert-manager annotation
+  # manages TLS using the Secret staged in gateway-public.
   parentRefs:
     - name: public
       namespace: gateway-public
