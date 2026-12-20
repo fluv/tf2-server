@@ -4,6 +4,7 @@ metadata:
   name: tf2-web
   namespace: tf2
 spec:
+  # Deploy fluv/kube's shared public Gateway before switching the TF2 route.
   parentRefs:
     - name: public
       namespace: kube-system

@@ -15,6 +15,7 @@ spec:
     - digital signature
     - key encipherment
 ---
+# The target k3s cluster serves ReferenceGrant in Gateway API v1.
 apiVersion: gateway.networking.k8s.io/v1
 kind: ReferenceGrant
 metadata:
