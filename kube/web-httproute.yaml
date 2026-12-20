@@ -7,7 +7,7 @@ spec:
   # Deploy fluv/kube's shared public Gateway before switching the TF2 route.
   parentRefs:
     - name: public
-      namespace: kube-system
+      namespace: gateway-public
       sectionName: tf2-web-https
   hostnames:
     - tf2.k3s.fluv.net
