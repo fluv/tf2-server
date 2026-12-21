@@ -4,15 +4,30 @@ metadata:
   name: tf2-web
   namespace: tf2
 spec:
-  # Deploy fluv/kube's public Gateway first. Its cert-manager annotation
-  # manages TLS using the Secret staged in gateway-public.
+  # The ListenerSet inherits its issuer from fluv/kube's public Gateway.
   parentRefs:
-    - name: public
-      namespace: gateway-public
-      sectionName: tf2-web-https
-  hostnames:
-    - tf2.k3s.fluv.net
+    - kind: ListenerSet
+      name: tf2-web
   rules:
     - backendRefs:
         - name: tf2-web
           port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: tf2-web
+  namespace: tf2
+spec:
+  parentRef:
+    name: public
+    namespace: gateway-public
+  listeners:
+    - name: https
+      hostname: tf2.k3s.fluv.net
+      port: 8443
+      protocol: HTTPS
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tf2-web-public-tls
