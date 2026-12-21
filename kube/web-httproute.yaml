@@ -4,7 +4,7 @@ metadata:
   name: tf2-web
   namespace: tf2
 spec:
-  # The ListenerSet inherits its issuer from fluv/kube's public Gateway.
+  # fluv/kube configures ListenerSet certificate issuance on cert-manager 1.22.
   parentRefs:
     - kind: ListenerSet
       name: tf2-web
@@ -20,6 +20,7 @@ metadata:
   namespace: tf2
 spec:
   parentRef:
+    # The shared Gateway admits tf2 and supplies the issuer annotation.
     name: public
     namespace: gateway-public
   listeners:
